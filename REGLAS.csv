@@ -1,0 +1,17 @@
+﻿Código;Descripción;Uso
+INV;Invernancia / reposo;Frutales caducos y espárrago
+BROT;Brotación;Vid / espárrago
+FLO;Floración;Frutales y cultivos de fruto
+DES;Desarrollo de fruto / llenado;Frutas, hortalizas de fruto, grano
+PIN;Pinta / maduración;Cambio de color o madurez fisiológica
+COS;Cosecha;Ventana de cosecha/comercial
+SIEM;Siembra / trasplante;Hortalizas y cultivos anuales
+VEG;Desarrollo vegetativo;Hortalizas / cultivos anuales
+BULBO;Bulbificación / engrosamiento;Ajo y cebolla
+BOTON;Botón floral comestible;Alcachofa
+PROD;Producción continua controlada;Champiñón
+MP/COS;Materia prima / cosecha de componentes;Productos procesados o mix
+;;
+Advertencia;Este archivo es una base maestra referencial, no sustituye validación técnica por zona/variedad.;
+Criterio;"La fenología se estimó por cultivo, hemisferio y zona climática; en trópico se usan ventanas solapadas.";
+Prioridad;"Frutas completas primero; verduras incluidas con etapas equivalentes.";
