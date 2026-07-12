@@ -1,12 +1,9 @@
 import type { Alert } from '../../types'
 import { STAGE_META } from '../../types'
 import { AlertStateBadge } from '../ui/AlertStateBadge'
-import { LifecycleStateBadge } from '../ui/LifecycleStateBadge'
 
 interface Props {
   alert: Alert
-  onAcknowledge: (id: string) => void
-  onResolve: (id: string) => void
   onLocate: (pointId: string) => void
 }
 
@@ -19,7 +16,7 @@ function timeAgo(iso: string): string {
   return `hace ${Math.floor(hrs / 24)} d`
 }
 
-export function AlertCard({ alert, onAcknowledge, onResolve, onLocate }: Props) {
+export function AlertCard({ alert, onLocate }: Props) {
   const isClosed = alert.lifecycle === 'RESOLVED' || alert.lifecycle === 'EXPIRED'
 
   return (
@@ -32,7 +29,6 @@ export function AlertCard({ alert, onAcknowledge, onResolve, onLocate }: Props) 
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
             <AlertStateBadge state={alert.climateState} size="sm" />
-            <LifecycleStateBadge state={alert.lifecycle} />
           </div>
 
           <h3 className="mt-1.5 text-sm font-semibold text-gray-900 truncate">
@@ -59,12 +55,6 @@ export function AlertCard({ alert, onAcknowledge, onResolve, onLocate }: Props) 
               {timeAgo(alert.openedAt)}
             </span>
           </div>
-
-          {alert.acknowledgedBy && (
-            <p className="mt-1 text-xs text-gray-400">
-              Revisado por <span className="text-gray-600">{alert.acknowledgedBy}</span>
-            </p>
-          )}
         </div>
 
         <button
@@ -78,25 +68,6 @@ export function AlertCard({ alert, onAcknowledge, onResolve, onLocate }: Props) 
           </svg>
         </button>
       </div>
-
-      {!isClosed && (
-        <div className="mt-3 flex gap-2">
-          {alert.lifecycle === 'OPEN' && (
-            <button
-              onClick={() => onAcknowledge(alert.id)}
-              className="flex-1 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-700 transition-colors hover:bg-amber-100"
-            >
-              Tomar revisión
-            </button>
-          )}
-          <button
-            onClick={() => onResolve(alert.id)}
-            className="flex-1 rounded-lg border border-green-300 bg-green-50 px-3 py-1.5 text-xs font-medium text-green-700 transition-colors hover:bg-green-100"
-          >
-            Resolver
-          </button>
-        </div>
-      )}
     </article>
   )
 }

@@ -226,6 +226,26 @@ La aplicación estará disponible en `http://localhost:3000`.
 
 ---
 
+## Abrir el panel desde la terminal (setup actual)
+
+El repositorio actual usa Node.js/TypeScript (Express + Vite) para levantar el panel:
+
+```bash
+# Backend (API) — terminal 1
+cd backend
+npm install
+npm run dev
+
+# Frontend (panel) — terminal 2
+cd frontend
+npm install
+npm run dev
+```
+
+El panel queda disponible en la URL que imprime Vite (por defecto `http://localhost:5173`).
+
+---
+
 ## API — Endpoints principales
 
 ### Obtener etapa fenológica actual

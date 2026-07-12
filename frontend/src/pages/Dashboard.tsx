@@ -10,7 +10,7 @@ import { DemoBanner } from '../components/layout/DemoBanner'
 
 export function Dashboard() {
   const { stations, status: weatherStatus, lastFetchedAt, refresh } = useWeatherReadings()
-  const { alerts, filters, setFilters, acknowledge, resolve, openCount, criticalCount } = useAlerts()
+  const { alerts, filters, setFilters, openCount, criticalCount } = useAlerts(stations)
 
   const [currentMonth, setCurrentMonth] = useState<number>(new Date().getMonth() + 1)
   const [selectedStation, setSelectedStation] = useState<MeasurementPoint | null>(null)
@@ -82,8 +82,6 @@ export function Dashboard() {
             alerts={alerts}
             filters={filters}
             onFilterChange={setFilters}
-            onAcknowledge={acknowledge}
-            onResolve={resolve}
             onLocate={handleLocate}
             openCount={openCount}
             criticalCount={criticalCount}

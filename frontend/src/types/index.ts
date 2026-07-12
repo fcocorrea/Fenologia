@@ -21,7 +21,7 @@ export type AlertState =
   | 'CRITICAL_HIGH'
   | 'NO_DATA'
 
-export type AlertLifecycleState = 'OPEN' | 'ACKNOWLEDGED' | 'RESOLVED' | 'EXPIRED'
+export type AlertLifecycleState = 'OPEN' | 'RESOLVED' | 'EXPIRED'
 
 export type Hemisphere = 'Norte' | 'Sur'
 
@@ -93,8 +93,6 @@ export interface Alert {
   triggeredTemperature: number
   threshold: ThermalThreshold
   openedAt: string
-  acknowledgedAt?: string
-  acknowledgedBy?: string
   resolvedAt?: string
   resolvedBy?: string
   severity: 'CRITICAL' | 'WARNING'
@@ -113,7 +111,6 @@ export interface MapLayerConfig {
 }
 
 export interface AlertFilters {
-  lifecycle: AlertLifecycleState | 'ALL'
   severity: 'CRITICAL' | 'WARNING' | 'ALL'
   country: string
 }
@@ -166,14 +163,10 @@ export const ALERT_STATE_META: Record<
   },
 }
 
-export const LIFECYCLE_META: Record<
-  AlertLifecycleState,
-  { label: string; color: string; bg: string }
-> = {
-  OPEN: { label: 'Abierta', color: 'text-red-700', bg: 'bg-red-50' },
-  ACKNOWLEDGED: { label: 'En revisión', color: 'text-amber-700', bg: 'bg-amber-50' },
-  RESOLVED: { label: 'Resuelta', color: 'text-green-700', bg: 'bg-green-50' },
-  EXPIRED: { label: 'Expirada', color: 'text-gray-600', bg: 'bg-gray-100' },
+export const ALERT_STATES: AlertState[] = ['CRITICAL_LOW', 'WARNING_LOW', 'WARNING_HIGH', 'CRITICAL_HIGH']
+
+export function severityOf(state: AlertState): 'CRITICAL' | 'WARNING' {
+  return state === 'CRITICAL_LOW' || state === 'CRITICAL_HIGH' ? 'CRITICAL' : 'WARNING'
 }
 
 export const STAGE_META: Record<StageCode, GrowthStage> = {

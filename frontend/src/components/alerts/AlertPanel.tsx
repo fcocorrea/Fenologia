@@ -6,8 +6,6 @@ interface Props {
   alerts: Alert[]
   filters: AlertFilters
   onFilterChange: (f: AlertFilters) => void
-  onAcknowledge: (id: string) => void
-  onResolve: (id: string) => void
   onLocate: (pointId: string) => void
   openCount: number
   criticalCount: number
@@ -17,8 +15,6 @@ export function AlertPanel({
   alerts,
   filters,
   onFilterChange,
-  onAcknowledge,
-  onResolve,
   onLocate,
   openCount,
   criticalCount,
@@ -48,13 +44,7 @@ export function AlertPanel({
           </div>
         ) : (
           alerts.map((alert) => (
-            <AlertCard
-              key={alert.id}
-              alert={alert}
-              onAcknowledge={onAcknowledge}
-              onResolve={onResolve}
-              onLocate={onLocate}
-            />
+            <AlertCard key={alert.id} alert={alert} onLocate={onLocate} />
           ))
         )}
       </div>
