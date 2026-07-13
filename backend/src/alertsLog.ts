@@ -19,6 +19,7 @@ export interface AlertLogRecord {
 }
 
 const CSV_PATH = join(process.cwd(), 'data', 'alerts_log.csv')
+const UTF8_BOM = String.fromCharCode(0xfeff)
 
 const COLUMNS = [
   'timestamp',
@@ -88,7 +89,9 @@ export function appendAlerts(records: AlertLogRecord[], csvPath: string = CSV_PA
   const newRows = records.filter((r) => !existingKeys.has(dedupeKey(r.stationId, r.stage, r.state)))
 
   if (!fileExists) {
-    appendFileSync(csvPath, COLUMNS.join(',') + '\n', 'utf-8')
+    // ponytail: leading BOM so Excel/Windows tools detect UTF-8 instead of defaulting
+    // to cp1252 and mangling tildes/ñ (e.g. "Mediterráneo" -> "MediterrÃ¡neo").
+    appendFileSync(csvPath, UTF8_BOM + COLUMNS.join(',') + '\n', 'utf-8')
   }
   if (newRows.length > 0) {
     appendFileSync(csvPath, newRows.map(toRow).join('\n') + '\n', 'utf-8')
