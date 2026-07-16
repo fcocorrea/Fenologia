@@ -1,0 +1,15 @@
+﻿timestamp,estacion_id,pais,hemisferio,clima,cultivo,categoria,etapa,etapa_descripcion,estado_climatico,severidad,temperatura_c,opt_min_c,opt_max_c
+2026-07-12T17:15:00.000Z,ST-001,Chile,Sur,Mediterráneo,Arándano,Berry / fruta menor,COS,Cosecha,WARNING_HIGH,WARNING,22.2,10,22
+2026-07-12T23:15:00.000Z,ST-002,España,Norte,Mediterráneo,Uva de mesa,Fruta,BROT,Brotación,WARNING_HIGH,WARNING,31.1,10,25
+2026-07-12T16:15:00.000Z,ST-004,Colombia,Norte,Tropical,Banano,Fruta tropical,DES,Desarrollo de fruto,WARNING_LOW,WARNING,17.8,22,32
+2026-07-12T23:15:00.000Z,ST-005,Italia,Norte,Mediterráneo,Tomate,Verdura / hortaliza,FLO,Floración,WARNING_HIGH,WARNING,30.6,18,28
+2026-07-13T07:15:00.000Z,ST-006,Australia,Sur,Mediterráneo/Semiárido,Arándano,Berry / fruta menor,FLO,Floración,WARNING_LOW,WARNING,9.5,14,27
+2026-07-13T00:15:00.000Z,ST-010,Grecia,Norte,Mediterráneo,Tomate,Verdura / hortaliza,FLO,Floración,WARNING_HIGH,WARNING,31.6,18,28
+2026-07-13T05:15:00.000Z,ST-012,China,Norte,Continental,Ajo,Verdura / hortaliza,BULBO,Bulbificación,WARNING_HIGH,WARNING,26.6,8,22
+2026-07-13T00:00:00.000Z,ST-003,México,Norte,Tropical/Subtropical,Mango,Fruta tropical,FLO,Floración,WARNING_LOW,WARNING,15.4,20,30
+2026-07-13T01:00:00.000Z,ST-004,Colombia,Norte,Tropical,Banano,Fruta tropical,DES,Desarrollo de fruto,CRITICAL_LOW,CRITICAL,12.7,22,32
+2026-07-13T03:00:00.000Z,ST-007,Argentina,Sur,Mediterráneo/Continental,Uva de mesa,Fruta,DES,Desarrollo de fruto,WARNING_LOW,WARNING,6.9,10,30
+2026-07-13T02:00:00.000Z,ST-009,Chile,Sur,Mediterráneo,Frutilla,Berry / fruta menor,FLO,Floración,WARNING_LOW,WARNING,7.6,15,28
+2026-07-13T01:00:00.000Z,ST-011,Perú,Sur,Tropical/Semiárido,Mango,Fruta tropical,DES,Desarrollo de fruto,WARNING_LOW,WARNING,20.3,22,32
+2026-07-13T14:00:00.000Z,ST-012,China,Norte,Continental,Ajo,Verdura / hortaliza,BULBO,Bulbificación,CRITICAL_HIGH,CRITICAL,31.7,8,22
+2026-07-17T04:45:00.000Z,ST-013,India,Norte,Tropical Monzónico,Mango,Fruta tropical,FLO,Floración,WARNING_HIGH,WARNING,30.1,20,30

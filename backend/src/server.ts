@@ -1,6 +1,7 @@
 import cors from 'cors'
 import express, { type Express } from 'express'
 import { appendAlerts, type AlertLogRecord } from './alertsLog'
+import { runDailyReport } from './reportService'
 import { InMemoryThermalThresholdRepository, type ThermalThresholdRepository } from './thermalThresholdRepository'
 import { THERMAL_THRESHOLD_SEED } from './thermalThresholds.data'
 import { PHENOLOGY_MODELS, STAGE_CODES, type PhenologyModel, type StageCode } from './types'
@@ -55,6 +56,15 @@ export function createApp(
 
     const result = appendAlerts(alerts)
     res.json(result)
+  })
+
+  app.post('/api/reports/generate', async (_req, res) => {
+    try {
+      const result = await runDailyReport()
+      res.json(result)
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : 'Failed to generate report' })
+    }
   })
 
   return app
